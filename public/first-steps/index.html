@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Telescope first steps</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Getting started with a Quattro 250P, EQ6-R Pro and ASI585MC Air, one stage at a time.">
+<link rel="icon" href="/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--up:#1b1516;--ink:#f3eceb;--dim:#c0b1af;--red:#ff5a4d;--deep:#5c1512}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 14px;max-width:66ch}a{color:#ff9a90;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.view{background:#050405;border-radius:14px;overflow:hidden}
+.view svg{display:block;width:100%}
+.ctl{padding:14px 18px 18px;background:var(--up)}
+.ctl label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+#say{margin:0;min-height:3.1em}
+.set{background:var(--deep)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px;margin:20px 0 0}
+dt{font-size:15px;color:#f2cdc9}dd{margin:0}dd b{display:block;font:700 32px/1.15 "Barlow Semi Condensed",sans-serif}dd span{font-size:15px;line-height:1.4;display:block}
+.stage{border-top:1px solid #3a2b2b;padding:clamp(26px,4vw,44px) 0;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px)}
+.stage>header{grid-column:1/-1}.stage>header p{margin:0;color:var(--dim)}
+.stage h2{margin-bottom:6px}
+ul.do{list-style:none;margin:0;padding:0}
+.do label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:9px 0;cursor:pointer}
+.do input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--red)}
+.do input:checked+span{color:#9c8d8b}
+aside>div{margin-bottom:20px}aside p{margin-bottom:8px}
+.ok{background:var(--up);border-radius:12px;padding:16px 18px}.ok h3{color:var(--red)}
+.stuck{background:var(--up);border-radius:12px;padding:18px 20px;grid-column:1/-1}
+.stuck ul,.later ul{margin:0;padding-left:20px}.stuck li,.later li{margin:7px 0;max-width:72ch}
+.warn{color:var(--red);font-weight:600}
+.later{background:var(--up)}
+footer{font-size:15px;color:var(--dim)}
+@media(max-width:720px){.hero,.stage{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="band"><div class="in hero">
+<div><h1>Get focus first. Everything else needs it.</h1>
+<p>A grey picture usually means the camera is working, but the telescope is so far out of focus that the stars have smeared away to nothing.</p>
+<p>The ASIAIR recognises star patterns to work out where it's pointing. No sharp stars means no alignment and no finding targets. So work through the six stages below in order, and don't start one until the last one works. Spreading them over several nights is normal.</p></div>
+<div class="view"><svg id="sky" viewBox="0 0 600 380" role="img" aria-label="Simulated camera view that changes as the focuser moves"></svg>
+<div class="ctl"><label for="foc">Turn the focuser</label><input id="foc" type="range" min="0" max="100" value="38"><p id="say" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band set"><div class="in"><h2>Your settings. Set them once and leave them.</h2>
+<dl>
+<div><dt>Telescope focal length</dt><dd><b>1000 mm</b><span>The ASIAIR needs this to recognise the stars</span></dd></div>
+<div><dt>Gain</dt><dd><b>252</b><span>Suits this camera. Other cameras use different numbers</span></dd></div>
+<div><dt>Exposure for focusing</dt><dd><b>2 sec</b><span>For stars. The Moon needs a tiny fraction of that</span></dd></div>
+<div><dt>Mount tilt (latitude)</dt><dd><b>56°</b><span>On the scale at the side of the mount</span></dd></div>
+<div><dt>Camera cooling</dt><dd><b>−10 °C</b><span>Only matters from stage 5 onwards</span></dd></div>
+</dl></div></section>
+
+<main class="band"><div class="in" id="stages"></div></main>
+
+<section class="band later"><div class="in"><h2>Ignore all of this for now</h2><p>You'll hear these words everywhere. None of them is why the picture is grey.</p>
+<ul><li><b>Darks, flats and bias frames:</b> extra shots that clean up a finished picture. Learn them after your first good session.</li>
+<li><b>Offset:</b> leave it at the default.</li>
+<li><b>Collimation:</b> lining up the mirrors. This telescope is fussy about it, so you will need it, but only once you can focus and see whether the stars look lopsided.</li>
+<li><b>Filters, stacking and editing software:</b> no use until you have pictures to work on.</li></ul></div></section>
+
+<footer class="band"><div class="in"><p>Based on ZWO's <a href="https://i.zwoastro.com/wp-content/uploads/2026/03/65dcf5cda6be810ffda56fcaed20a573.pdf">ASIAIR Plus manual, version 1.3</a> and the <a href="https://www.zwoastro.com/product/asi585air/">ASI585MC Air specifications</a>. Button names can move slightly between app versions.</p><p>Your ticks are saved on this device only.</p></div></footer>
+
+<script>{
+const V='https://www.youtube.com/watch?v=',Z='ePpX5g63LcA';
+const S=[
+{t:'1. Set it up indoors or in daylight',w:'Learn the cables and the app while you can see what you are doing.',
+do:['Put the tripod down level, with the mount pointing roughly north. A phone compass is fine, kept away from the metal.','Set the tilt scale on the side of the mount to about 56°.','Put the mount in its <b>home position</b>: counterweight bar pointing straight down, telescope on top and pointing north, along the same line as the mount.','Balance the telescope both ways, so it stays put when you loosen each clutch. Hold on to it while you do this. Then return it to home.','Run a USB cable from the mount to the camera. Power both, then join the camera’s Wi-Fi on your phone and open the ASIAIR app.','In the app choose the ASI585MC as the <b>main</b> camera. The camera has a second, smaller sensor inside for guiding, so make sure you haven’t picked that one.','Enter 1000 mm as the focal length. Choose <b>EQMod Mount</b> as the mount, then sync your phone’s location and time to it.'],
+ok:'The arrow buttons in the app move the mount, and “Go to Home” brings it back to the home position.',
+v:[['KovCJRcZkDA&t=25s','EQ6-R and ASIAIR: cables, balancing and first setup','Peter Zelinka, first 15 minutes. Older app, same mount'],['2PbXjJVLUuA','Setting the home position','AstroFarsography, 5 min']]},
+{t:'2. Get focus',w:'This is the grey picture problem, and the biggest hurdle of the lot.',
+do:['Start with the Moon if it’s up, because it’s impossible to miss. It is full on 24 December 2026. Line it up using the small finder scope.','In the app, switch from Preview to <b>Focus</b> and press start so the picture keeps refreshing.','On the Moon, use a very short exposure, around 0.001 to 0.01 seconds. If the screen is pure white, go shorter.','Wind the focuser all the way in, then slowly out. Move a little, wait for a new picture, move again. Look for the glow shrinking and getting an edge.','Once the Moon is sharp, move to a bright star with 2 second exposures and fine-tune until the stars are as small as possible.','Tap a star and zoom in. The app shows a size number called <b>HFD</b>. Smaller is better.','Lock the focuser, then mark or measure its position. Next time you start from there.'],
+ok:'Stars are small dots, not rings or smudges, and you have marked the focuser.',
+v:[[Z+'&t=878s','Focusing in the ASIAIR app','Peter Zelinka, 14:38 to 16:14'],['7VAuW6GoTnM','Why a Newtonian sometimes can’t reach focus','Garnett Leary, 8 min. Uses a DSLR, same idea']],
+stuck:['<b>Still plain grey:</b> check the cap is off, the sky is clear, and the main camera is selected. The app automatically brightens dark pictures, which is why “nothing” looks grey and not black.','<b>Rings with a dark middle:</b> good news. Those are out-of-focus stars. Keep turning whichever way makes them smaller.','<b>Best with the focuser fully in, but still not sharp:</b> the camera sits too far out. A spacer or adapter probably needs to come out.','<b>Best with the focuser fully out, but still not sharp:</b> the camera sits too far in, and needs an extension tube.','<b>Practising in daylight:</b> use something at least a mile away. <span class="warn">Never point the telescope at or near the Sun.</span> It can blind you and destroy the camera.']},
+{t:'3. Let the ASIAIR work out where it is',w:'This is called plate solving. It takes one tap, and it proves stages 1 and 2 worked.',
+do:['Point at any clear patch of sky, away from the Moon.','In <b>Preview</b>, take a 2 second picture. You should see plenty of sharp stars.','Tap <b>Plate Solve</b>. The app compares your stars with its map.'],
+ok:'The app reports a position in the sky and not an error.',
+v:[],stuck:['<b>It fails:</b> refocus first, then try 5 seconds, then check the focal length says 1000 mm. It is nearly always one of those three.']},
+{t:'4. Polar align, without seeing Polaris',w:'Both answers you were given are partly right. The old way needs Polaris. The ASIAIR’s All-sky mode does not.',
+do:['Start from home, still pointing roughly north and tilted to 56°. This rough aim is all you need to do by hand.','In the app settings open <b>About</b>, then <b>Experimental Features</b>, and switch on <b>All-sky Polar Alignment</b>.','Use the app to point the telescope at a big, clear patch of sky. South is fine.','Check a plate solve works there, then switch from Preview to <b>Polar Align</b> and start.','The mount will swing about 60° by itself. Before you start, check that the tube and cables won’t catch and that the sky stays clear of trees and houses that way.','The app now shows how far off you are. Adjust only the <b>bolts at the base of the mount</b>: tilt up or down, and turn left or right. Don’t use the app’s arrow buttons.','Make small turns and let the number refresh. Always loosen one bolt before tightening the one opposite.'],
+ok:'The total error is under 5′ (5 arcminutes). Tighten everything gently, then tap Go to Home.',
+v:[['QP2Z32e5ZcI','All-sky polar alignment','Peter Zelinka, 7 min. Watch this one first'],[Z+'&t=974s','Reading the numbers and turning the bolts','Peter Zelinka, 16:14 to 21:48']]},
+{t:'5. Take your first real picture',w:'Keep it short and simple. You want a win before adding anything else.',
+do:['Search for <b>M42</b>, the Orion Nebula, and tap <b>GoTo</b>. It’s bright, and sits due south around 11:30pm in late December.','The mount moves, takes a picture, and centres the target by itself.','Take a single 10 second picture. You should already see the nebula.','Switch to <b>Live</b> mode and let it add up 10 second pictures for 20 minutes. Watch it get cleaner.'],
+ok:'You have a picture of the Orion Nebula to show someone.',
+v:[[Z+'&t=1308s','Finding and framing a target','Peter Zelinka, 21:48 to 26:29']]},
+{t:'6. Go longer, with guiding',w:'Guiding watches one star and nudges the mount to keep it still, so you can take longer pictures. Your camera has the guide sensor built in.',
+do:['Go to your target and get the framing right <b>first</b>. Turning the camera later means doing the guiding setup again.','Open the guiding window, choose 1 to 2 second exposures, and start calibration. The app picks the star and does the rest.','When guiding has settled, try one 60 second picture. Check the stars are still round.','Switch to <b>Autorun</b>, ask for 60 pictures of 60 seconds, and start.'],
+ok:'You have an hour of pictures with round stars in them. Now it’s time to learn stacking.',
+v:[[Z+'&t=1589s','Guiding, then Autorun','Peter Zelinka, 26:29 to 37:33']]}];
+let done={};try{done=JSON.parse(localStorage.getItem('steps')||'{}')}catch{}
+document.getElementById('stages').innerHTML=S.map((s,i)=>`<section class="stage" id="stage-${i+1}"><header><h2>${s.t}</h2><p>${s.w}</p></header>
+<ul class="do">${s.do.map((d,j)=>`<li><label><input type="checkbox" id="s${i}-${j}" ${done[`s${i}-${j}`]?'checked':''}><span>${d}</span></label></li>`).join('')}</ul>
+<aside><div class="ok"><h3>Move on when</h3><p style="margin:0">${s.ok}</p></div>${s.v.length?`<div><h3>Watch</h3>${s.v.map(v=>`<p><a href="${V+v[0]}">${v[1]}</a><br>${v[2]}</p>`).join('')}</div>`:''}</aside>
+${s.stuck?`<div class="stuck"><h3>If you get stuck</h3><ul>${s.stuck.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</section>`).join('');
+document.getElementById('stages').addEventListener('change',e=>{done[e.target.id]=e.target.checked;try{localStorage.setItem('steps',JSON.stringify(done))}catch{}});
+const P=[[95,90,3.2],[210,205,5],[330,95,2.6],[455,150,4.2],[520,300,3],[130,310,2.8],[350,285,3.6],[270,40,2],[560,60,2.2],[40,200,2],[405,345,2],[250,340,1.8]];
+const sky=document.getElementById('sky'),foc=document.getElementById('foc'),say=document.getElementById('say');
+const draw=()=>{const d=Math.abs(foc.value-64),g=Math.min(1,d/45),c=Math.round(12+g*88);
+const o=d<2?1:Math.max(0,.95-d/42);
+sky.innerHTML=`<rect width="600" height="380" fill="rgb(${c},${c},${c})"/>`+P.map(([x,y,m])=>{const r=m+d*1.9;
+return d<3?`<circle cx="${x}" cy="${y}" r="${m+d}" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="${r*.7}" fill="none" stroke="#fff" stroke-width="${r*.6}" opacity="${o*(.35+m/8)}"/>`}).join('');
+say.textContent=d<3?'In focus. Small, sharp dots. Lock the focuser and mark it.':d<14?'Nearly there. The rings are shrinking, so keep going slowly.':d<38?'Big faint rings. These are stars, badly out of focus. Turn the way that makes them smaller.':'Plain grey. This is your picture now. The stars are there, but spread too thin to see.'};
+foc.addEventListener('input',draw);draw();
+}</script></body></html>
